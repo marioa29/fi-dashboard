@@ -41,6 +41,17 @@ section{padding-block:26px;border-top:1px solid var(--rule)}
 .lv .lab{font-size:13px;color:var(--mut);font-weight:600}
 .lv .val{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
 .lv .chg{font-size:13px;color:var(--mut);white-space:nowrap}
+.lv .src{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.35}
+.lv .src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.lv.key .src{color:#3a3a2a}
+.lv .src span{display:inline-block;font-weight:700;border-radius:4px;padding:0 4px;margin-left:2px;cursor:help}
+.lv .src .ok{color:light-dark(#1f7a3a,#6fd08c)}
+.lv.key .src .ok{color:#1f5a2a}
+.lv .src .fl{background:#ffb020;color:#101418}
+.lv .src .st{background:var(--mut);color:var(--bg)}
+.lv.stale .val{color:var(--mut)}
+.lv.stale .val::after{content:" stale";font-size:12px;font-weight:700;letter-spacing:0;vertical-align:middle}
+
 .grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:start}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .seg{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 14px}
@@ -81,6 +92,11 @@ td.nmc small{display:block;color:var(--mut);font-size:12.5px}
 td.na{color:var(--mut)}
 .hm td.c{font-weight:600}
 .fig{position:relative;min-height:340px}
+.rr-fig{min-height:420px}
+.rr-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin:4px 0 6px}
+.rr-key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.rr-key i.h{background:transparent!important;border:2px solid var(--mut)}
+
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 svg text{font:13px Manrope,system-ui,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 8px;border-radius:6px;white-space:nowrap;display:none;z-index:2}
@@ -107,14 +123,14 @@ select{font:600 16px Manrope,system-ui,sans-serif;min-height:44px;padding:0 10px
 <h1>Hiking central banks punish duration: short euro govies and Asia high yield lead 2026, long Treasuries trail</h1>
 <p class="lede">With the Fed and ECB both tightening into an oil-driven inflation shock, 20+yr Treasuries are down 3.5% this year in dollars and 7-10yr Treasuries 2.3%. Global government bonds are down 3.3%. Only 0-1yr euro govies (+2.0%), Asia high yield (+1.5%) and euro linkers (+1.1%) are clearly positive. Credit has held up better than rates: spreads are tight, so returns are mostly a duration story.</p>
 <div class="levels" id="levels">
-<div class="lv key"><div class="lab">US 10y Treasury</div><div class="val">5.02%</div><div class="chg">+8 bp on the week</div></div>
-<div class="lv"><div class="lab">US 2y Treasury</div><div class="val">4.80%</div><div class="chg">+11 bp on the week</div></div>
-<div class="lv"><div class="lab">German 10y Bund</div><div class="val">3.29%</div><div class="chg">1 Dec, two-week high</div></div>
-<div class="lv"><div class="lab">US HY spread</div><div class="val">351 bp</div><div class="chg">−21 bp on the week</div></div>
-<div class="lv"><div class="lab">US IG spread</div><div class="val">95 bp</div><div class="chg">−3 bp on the week</div></div>
-<div class="lv"><div class="lab">Euro area HICP</div><div class="val">3.7%</div><div class="chg">Nov flash, from 4.0%</div></div>
+<div class="lv key"><div class="lab">US 10y Treasury</div><div class="val">5.08%</div><div class="chg">+23 bp since 25 Nov</div><div class="src"><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value_month=202612" target="_blank" rel="noopener" title="US Treasury, daily par yield curve">US Treasury</a> · 3 Dec <span class="ok" title="Matches FRED DGS10. FRED DGS10: 5.08% (3 Dec)">✓ checked</span></div></div>
+<div class="lv"><div class="lab">US 2y Treasury</div><div class="val">4.86%</div><div class="chg">+25 bp since 25 Nov</div><div class="src"><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value_month=202612" target="_blank" rel="noopener" title="US Treasury, daily par yield curve">US Treasury</a> · 3 Dec <span class="ok" title="Matches FRED DGS2. FRED DGS2: 4.86% (3 Dec)">✓ checked</span></div></div>
+<div class="lv"><div class="lab">German 10y Bund</div><div class="val">3.31%</div><div class="chg">−5 bp since 27 Nov</div><div class="src"><a href="https://www.bundesbank.de/en/statistics/money-and-capital-markets/interest-rates-and-yields/daily-term-structure-on-listed-federal-securities-651570" target="_blank" rel="noopener" title="Deutsche Bundesbank, daily term structure (10y zero-coupon estimate)">Bundesbank</a> · 4 Dec <span class="ok" title="Within 15 bp of Trading Economics, 10y benchmark Bund (gap 9 bp). different method: benchmark bond vs Bundesbank zero-coupon curve, so a gap of up to about 10 bp is normal. Trading Economics, 10y benchmark Bund: 3.22% (4 Dec)">✓ checked</span></div></div>
+<div class="lv"><div class="lab">US HY spread</div><div class="val">348 bp</div><div class="chg">−20 bp since 27 Nov</div><div class="src"><a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2" target="_blank" rel="noopener" title="ICE BofA US High Yield OAS, via FRED (BAMLH0A0HYM2)">ICE BofA via FRED</a> · 3 Dec <span class="ok" title="Daily moves within 40 bp. ICE is the only publisher of this index; checked for implausible jumps instead">✓ checked</span></div></div>
+<div class="lv"><div class="lab">US IG spread</div><div class="val">93 bp</div><div class="chg">−4 bp since 27 Nov</div><div class="src"><a href="https://fred.stlouisfed.org/series/BAMLC0A0CM" target="_blank" rel="noopener" title="ICE BofA US Corporate OAS, via FRED (BAMLC0A0CM)">ICE BofA via FRED</a> · 3 Dec <span class="ok" title="Daily moves within 15 bp. ICE is the only publisher of this index; checked for implausible jumps instead">✓ checked</span></div></div>
+<div class="lv"><div class="lab">Euro area HICP</div><div class="val">3.7%</div><div class="chg">Nov 2026 flash, from 4.0% in Oct</div><div class="src"><a href="https://ec.europa.eu/eurostat/web/euro-indicators" target="_blank" rel="noopener" title="Eurostat flash estimate, 1 Dec 2026">Eurostat</a> · 1 Dec <span class="ok" title="Matches investingLive and Euronews reports of the release. Eurostat&#x27;s site blocks automated reading, so the figure is read from two independent reports of the release. investingLive and Euronews reports of the release: 3.7% (1 Dec)">✓ checked</span></div></div>
 </div>
-<p class="meta">Yields: Dec 4 close (Global Macro Week in Review). Spreads: ICE BofA OAS as of Dec 1 via Finexus. Bund: Wisevoter, Dec 1. HICP: Eurostat flash, Dec 1.</p>
+<p class="meta">Each figure comes from an official source (link under the value) and is checked against a second source each morning. ✓ checked: the sources agree. ⚠ check: they disagree or one is missing, so treat with care. Stale: the latest official figure is more than 2 business days old. Hover the badge for details. Levels checked on 6 Dec 2026.</p>
 </div>
 
 <section><div class="wrap grid2">
@@ -129,13 +145,20 @@ select{font:600 16px Manrope,system-ui,sans-serif;min-height:44px;padding:0 10px
 <ul class="drv">
 <li><b>An oil shock turned into a hiking cycle</b><span>The Middle East war that closed the Strait of Hormuz in late February pushed euro-area inflation from just under 2% to 4.0% in October. The Fed (3.75 to 4.00%) and ECB (deposit rate 2.50%) have both hiked, which is why every long-duration sleeve is negative this year.</span></li>
 <li><b>US yields sit above 5% at the long end</b><span>The 10y hit 5.08% on Thursday before a weak payrolls print pulled it back. The 2s10s curve flattened to about 21 bp as markets price another Fed hike on 9 December and two more by June.</span></li>
-<li><b>Credit carry still beats duration</b><span>HY spreads of 351 bp and IG at 95 bp sit near the tight end of history (23rd to 27th percentile). US high yield is flat this year in dollars and Asia high yield is up, while US IG, with its longer duration, is down 2.1%.</span></li>
+<li><b>Credit carry still beats duration</b><span>HY spreads of 348 bp and IG at 93 bp sit near the tight end of history. US high yield is flat this year in dollars and Asia high yield is up, while US IG, with its longer duration, is down 2.1%.</span></li>
 <li><b>Stress is building at the bottom of the ladder</b><span>CCC spreads widened 34 bp in a month to 1,353 bp, and heavy AI-infrastructure issuance from hyperscalers is drawing scrutiny after the OpenAI revenue report.</span></li>
 <li><b>A strong dollar hits EM local debt</b><span>Fed hike bets have pushed the euro near a 20-month low around $1.08, and the dollar has risen for seven straight weeks. EM local-currency bonds are down 2.3% this year in dollars. For a euro investor the same dollar ETFs look far better: the dollar is up about 8% against the euro this year.</span></li>
 </ul>
 </div>
 </div></section>
 
+<section><div class="wrap">
+<h2>Risk vs return, 3 years</h2>
+<p class="meta">Annualised 3-year return against risk, measured as each ETF's own published 3-year standard deviation. Each ETF is in its own currency, unhedged. This risk figure uses monthly returns, so it is not directly comparable with the fund volatility on the PrivilEdge Cockpit page. Up and to the left is better. Hover or tap a dot for details.</p>
+<div class="rr-key" id="mk-rr-key"></div>
+<div class="fig rr-fig" id="mk-rr-fig"><svg id="mk-rr" role="img" aria-label="Risk versus return scatter of iShares bond ETFs"></svg><div class="tip" id="mk-rr-tip"></div></div>
+<p class="meta">Risk: iShares "Standard Deviation (3y)" per share class, as of 30 Nov 2026 for US TIPS, US HY, EM local, Euro HY and Euro IG, and 30 Sep 2026 for the rest (the latest each product page shows); Asia HY uses the SGX-listed ETF. Return: the 3Y figure in the table below, annualised. Euro govies and Euro govies 0-1y are left out because their classes are under 3 years old. 1Y and 5Y risk need daily price history in USD, which the daily refresh can't reach yet.</p>
+</div></section>
 <section><div class="wrap">
 <h2>Top 5 news of the last 7 days</h2>
 <p class="meta">30 Nov to 6 Dec 2026, ranked by impact on bond markets. Sources: Bloomberg, Reuters, The Wall Street Journal and Euronews.</p>
@@ -190,10 +213,18 @@ select{font:600 16px Manrope,system-ui,sans-serif;min-height:44px;padding:0 10px
 </div>
 </div></section>
 <section><div class="wrap">
+<h2>Risk vs return</h2>
+<p class="meta">Annualised return against annualised volatility of weekly NAV returns. Risk uses at least 1 year: for YTD the window is the trailing 1 year; for 2Y to 5Y it matches the period. Filled dots are funds, hollow dots their benchmarks, joined by a line. Up and to the left is better.</p>
+<div class="seg" id="f-rr-per" role="group" aria-label="Period"></div>
+<div class="rr-key"><span><i style="background:var(--pos)"></i>Fund</span><span><i class="h"></i>Benchmark</span></div>
+<div class="fig rr-fig" id="f-rr-fig"><svg id="f-rr" role="img" aria-label="Risk versus return scatter of PrivilEdge funds"></svg><div class="tip" id="f-rr-tip"></div></div>
+<p class="meta" id="f-rr-note"></p>
+</div></section>
+<section><div class="wrap">
 <h2>Notes</h2>
 <ul class="notes">
 <li>Share classes as given: all "MA" are the M accumulating class. BlueBay LU3021380798 is the (USD) M A class. Robeco LU1711577061 is the (USD) M A class.</li>
-<li>Algebris Financial Bonds (EUR) M A launched on 30 Mar 2026 and BlueBay on 27 May 2025, so longer periods show n/a. Algebris has no benchmark on the Lombard Odier page.</li>
+<li>Algebris Financial Bonds (EUR) M A launched on 30 Mar 2026 and BlueBay on 27 May 2025, so longer periods show n/a. For Algebris the YTD cell (marked *) shows the return since launch on 30 Mar 2026 instead of a full calendar year; its NAV is roughly flat since launch (10.00 to 10.00). Algebris has no benchmark on the Lombard Odier page.</li>
 <li>Rolling periods end on 3 Dec 2026 and start on the same calendar day N years earlier (or the last NAV before it). Cross-checked against finanzen.ch figures to 2 Dec 2026 (for example Columbia 3y 16.63% vs 16.64% here).</li>
 <li>Past performance does not predict future returns. Figures are net of fees, excluding entry and exit charges.</li>
 </ul>
@@ -249,11 +280,13 @@ seg($('mk-per'),P.map(p=>[p,p]),mp,v=>{mp=v;store.set('mp',v);drawMk()});drawMk(
 $('mk-tab').innerHTML=`<thead><tr><th>Market</th><th class="l">Ccy</th><th class="l">ETF and ISIN</th>${P.map(p=>`<th>${p}</th>`).join('')}</tr></thead><tbody>`+ETF.map(e=>`<tr><td>${esc(e[0])}</td><td class="l">${esc(e[1])}</td><td class="l nmc">${esc(e[2])}<small>${esc(e[3])}</small></td>${e[4].map(v=>`<td class="${cls(v)}">${fmt(v)}</td>`).join('')}</tr>`).join('')+'</tbody>';
 /* funds */
 let fm=store.get('fm','fund');let fp=store.get('fp','YTD');if(!FP.includes(fp))fp='YTD';
-const val=(f,i)=>{const a=f[5][i],b=f[6]?f[6][i]:null;if(fm==='fund')return a;if(fm==='bm')return b;return a==null||b==null?null:+(a-b).toFixed(2)};
+const SL=f=>f[5][1]==null&&launchY(f[0])===2026&&fm==='fund'&&FP[1]==='YTD';
+const launchY=k=>+((launch[k]||'0').slice(0,4));
+const val=(f,i)=>{const a=f[5][i],b=f[6]?f[6][i]:null;if(fm==='fund')return a==null&&i===1&&SL(f)?S[f[0]].si:a;if(fm==='bm')return b;return a==null||b==null?null:+(a-b).toFixed(2)};
 function drawTab(){const cols=FP.map((p,i)=>Math.max(0.5,...F.map(f=>Math.abs(val(f,i)??0))));
-$('f-tab').innerHTML=`<thead><tr><th>Fund</th><th class="l">Share class</th><th class="l">Ccy</th>${FP.map(p=>`<th>${p}</th>`).join('')}<th>Since launch</th></tr></thead><tbody>`+F.map(f=>{const s=S[f[0]];return `<tr><td class="nmc">${esc(f[1])}<small>${esc(f[3])}</small></td><td class="l">${esc(f[2])}</td><td class="l">${esc(f[4])}</td>${FP.map((p,i)=>{const v=val(f,i);if(v==null)return '<td class="na c">n/a</td>';const a=Math.round(Math.min(1,Math.abs(v)/cols[i])*38);return `<td class="c" style="background:color-mix(in srgb,var(--${v>=0?'pos':'neg'}) ${a}%,transparent)">${fmt(v)}</td>`}).join('')}<td class="${fm==='fund'?cls(s.si):'na'}">${fm==='fund'?fmt(s.si)+'<small class="meta"> '+esc(s.t0Launch)+'</small>':''}</td></tr>`}).join('')+'</tbody>'}
+$('f-tab').innerHTML=`<thead><tr><th>Fund</th><th class="l">Share class</th><th class="l">Ccy</th>${FP.map(p=>`<th>${p}</th>`).join('')}<th>Since launch</th></tr></thead><tbody>`+F.map(f=>{const s=S[f[0]];return `<tr><td class="nmc">${esc(f[1])}<small>${esc(f[3])}</small></td><td class="l">${esc(f[2])}</td><td class="l">${esc(f[4])}</td>${FP.map((p,i)=>{const v=val(f,i);if(v==null)return `<td class="na c" title="${esc('Not enough history: launched '+launch[f[0]])}">n/a</td>`;if(i===1&&SL(f))return `<td class="c" title="Since launch on ${esc(launch[f[0]])}, not a full calendar year">${fmt(v)}*</td>`;const a=Math.round(Math.min(1,Math.abs(v)/cols[i])*38);return `<td class="c" style="background:color-mix(in srgb,var(--${v>=0?'pos':'neg'}) ${a}%,transparent)">${fmt(v)}</td>`}).join('')}<td class="${fm==='fund'?cls(s.si):'na'}">${fm==='fund'?fmt(s.si)+'<small class="meta"> '+esc(s.t0Launch)+'</small>':''}</td></tr>`}).join('')+'</tbody>'}
 const L={col:'Columbia US SD HY',robU:'Robeco Global HY',pay:'Payden EM Debt',ppm:'PPM US Corporate',gs:'GS Euro Credit',frank:'Franklin Flex Euro Agg',baird:'Baird US Aggregate',alg:'Algebris Financial Bonds',bbU:'BlueBay Global Govt'};
-function drawFB(){const i=FP.indexOf(fp);const rows=F.map(f=>({n:L[f[0]],t:f[1]+' '+f[2],v:val(f,i)})).sort((a,b)=>(b.v??-1e9)-(a.v??-1e9));bars($('f-bars'),rows);$('fb-title').textContent=`Ranking by ${fp}`+(fm==='bm'?', benchmarks':fm==='ex'?', excess vs benchmark (pts)':'')}
+function drawFB(){const i=FP.indexOf(fp);const rows=F.map(f=>({n:L[f[0]]+(i===1&&SL(f)?' *':''),t:f[1]+' '+f[2]+(i===1&&SL(f)?' (since launch '+launch[f[0]]+')':''),v:val(f,i)})).sort((a,b)=>(b.v??-1e9)-(a.v??-1e9));bars($('f-bars'),rows);$('fb-title').textContent=`Ranking by ${fp}`+(fm==='bm'?', benchmarks':fm==='ex'?', excess vs benchmark (pts)':'')}
 function redrawF(){drawTab();drawFB()}
 seg($('f-mode'),[['fund','Fund returns'],['bm','Benchmark returns'],['ex','Excess vs benchmark']],fm,v=>{fm=v;store.set('fm',v);redrawF()});
 seg($('f-per'),FP.map(p=>[p,p]),fp,v=>{fp=v;store.set('fp',v);drawFB()});
@@ -291,8 +324,48 @@ svg.innerHTML=g;
 svg.onpointermove=e=>{const r=svg.getBoundingClientRect();const px=e.clientX-r.left;let best=pts[0];for(const q of pts)if(Math.abs(x(q.t)-px)<Math.abs(x(best.t)-px))best=q;const c=$('f-cur');c.setAttribute('x1',x(best.t));c.setAttribute('x2',x(best.t));c.setAttribute('visibility','visible');const dt=new Date(best.t);tip.textContent=`${dt.getUTCDate()} ${MS[dt.getUTCMonth()]} ${dt.getUTCFullYear()} · Fund ${best.F.toFixed(1)}`+(best.B!=null?` · Bmk ${best.B.toFixed(1)}`:'');tip.style.display='block';const tw=tip.offsetWidth;tip.style.left=Math.min(Math.max(0,x(best.t)-tw/2),W-tw)+'px';tip.style.top='0px'};
 svg.onpointerleave=()=>{tip.style.display='none';const c=$('f-cur');if(c)c.setAttribute('visibility','hidden')};}
 const ro=new ResizeObserver(draw);ro.observe(svg);
+
+/* risk vs return */
+function scatter(svg,tip,pts,o){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const m={l:52,r:W<520?12:24,t:16,b:44};
+if(!pts.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle">No fund has enough history for this period</text>`;return}
+const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);let x0=0,x1=Math.max(...xs)*1.12;let y0=Math.min(0,...ys),y1=Math.max(0,...ys);const py=(y1-y0)*.1||1;y0-=py;y1+=py;
+const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>m.t+(y1-v)/(y1-y0)*(H-m.t-m.b);
+const nice=(sp,n)=>[0.25,0.5,1,2,2.5,5,10].find(s=>sp/s<=n)||10;let g='';
+const sx=nice(x1-x0,W<520?4:7);for(let v=0;v<=x1;v+=sx)g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--rule)"/><text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle">${+v.toFixed(2)}%</text>`;
+const sy=nice(y1-y0,6);for(let v=Math.ceil(y0/sy)*sy;v<=y1;v+=sy)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${Math.abs(v)<1e-9?'var(--mut)':'var(--rule)'}"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${+v.toFixed(2)}%</text>`;
+g+=`<text x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle" style="fill:var(--ink)">${esc(o.xl)}</text><text transform="translate(13 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle" style="fill:var(--ink)">${esc(o.yl)}</text>`;
+for(const p of pts)if(p.to!=null){const q=pts[p.to];g+=`<line x1="${X(p.x)}" y1="${Y(p.y)}" x2="${X(q.x)}" y2="${Y(q.y)}" stroke="var(--mut)" stroke-width="1" stroke-dasharray="2 3"/>`}
+for(const [k,p] of pts.entries())g+=p.h?`<circle data-k="${k}" cx="${X(p.x)}" cy="${Y(p.y)}" r="5" fill="var(--bg)" stroke="${p.c}" stroke-width="2"/>`:`<circle data-k="${k}" cx="${X(p.x)}" cy="${Y(p.y)}" r="6.5" fill="${p.c}" stroke="var(--bg)" stroke-width="1.5"/>`;
+const lab=pts.map((p,k)=>({k,p,x:X(p.x),y:Y(p.y)})).filter(l=>l.p.lab).sort((a,b)=>a.y-b.y);const placed=[];
+for(const l of lab){let ty=l.y+4;const w=l.p.lab.length*6.8;let right=l.x+10+w<W-m.r;let tx=right?l.x+10:l.x-10;for(let it=0;it<8;it++){const hit=placed.find(q=>Math.abs(q.y-ty)<14&&!(tx+(right?w:0)<q.x0||tx-(right?0:w)>q.x1));if(!hit)break;ty=hit.y+14}placed.push({y:ty,x0:right?tx:tx-w,x1:right?tx+w:tx});g+=`<text x="${tx}" y="${ty}" text-anchor="${right?'start':'end'}" style="fill:var(--ink);font-size:12.5px">${esc(l.p.lab)}</text>`}
+svg.innerHTML=g;
+const show=(k,ex,ey)=>{const p=pts[k];tip.textContent=p.tip;tip.style.display='block';const tw=tip.offsetWidth;tip.style.left=Math.min(Math.max(0,X(p.x)-tw/2),W-tw)+'px';tip.style.top=Math.max(0,Y(p.y)-40)+'px'};
+svg.onpointermove=e=>{const r=svg.getBoundingClientRect();const px=e.clientX-r.left,py=e.clientY-r.top;let bk=-1,bd=24*24;pts.forEach((p,k)=>{const d=(X(p.x)-px)**2+(Y(p.y)-py)**2;if(d<bd){bd=d;bk=k}});if(bk<0){tip.style.display='none';return}show(bk)};
+svg.onpointerleave=()=>{tip.style.display='none'}}
+const ann=(c,n)=>c==null?null:n<=1?c:(Math.pow(1+c/100,1/n)-1)*100;
+/* markets scatter: published 3y standard deviation */
+const SD3=[6.81,null,null,6.62,13.36,4.03,4.45,3.25,7.78,3.28,3.79,7.00,7.41,3.45,4.54];
+const SDD=['30 Sep','','','30 Sep','30 Sep','30 Sep','30 Nov','30 Nov','30 Sep','30 Nov','30 Nov','30 Sep','30 Nov','30 Sep','30 Sep'];
+const GRP=[0,0,0,0,0,0,0,1,1,2,2,3,3,3,2];const GN=['Government and inflation-linked','Investment grade credit','High yield','Emerging markets and Asia'];
+const GC=['light-dark(#2457c5,#7fa6ff)','light-dark(#0f8a7a,#4fd1bd)','light-dark(#c8371e,#ff8a73)','light-dark(#8a4fd1,#c3a0ff)'];
+$('mk-rr-key').innerHTML=GN.map((n,i)=>`<span><i style="background:${GC[i]}"></i>${esc(n)}</span>`).join('');
+const mkPts=ETF.map((e,i)=>({e,i})).filter(o=>SD3[o.i]!=null&&o.e[4][5]!=null).map(({e,i})=>{const r=ann(e[4][5],3);return {x:SD3[i],y:r,c:GC[GRP[i]],lab:e[0],tip:`${e[0]} (${e[1]}) · 3Y ${fmt(+r.toFixed(2))}% a year · risk ${SD3[i].toFixed(2)}% (${SDD[i]})`}});
+const drawMkRR=()=>scatter($('mk-rr'),$('mk-rr-tip'),mkPts,{xl:'Risk: 3-year standard deviation',yl:'3-year return, % a year'});
+new ResizeObserver(drawMkRR).observe($('mk-rr'));
+/* funds scatter: volatility of weekly NAV returns */
+function weekly(s,key){const t0=Date.parse(s.t0+'T00:00:00Z');const t=s.d.map(d=>t0+d*day),v=s[key];if(!v)return null;const out=[];let j=t.length-1;const end=t[j];for(let k=0;;k++){const tg=end-k*7*day;while(j>=0&&t[j]>tg)j--;if(j<0||tg-t[j]>4*day)break;out.unshift({t:tg,v:v[j]})}return out}
+function vol(s,key,yrs){const w=weekly(s,key);if(!w)return null;const from=w[w.length-1].t-yrs*365.25*day;const ww=w.filter(p=>p.t>=from-3*day);if(ww.length<Math.floor(52*yrs*0.95))return null;const r=[];for(let i=1;i<ww.length;i++)r.push(Math.log(ww[i].v/ww[i-1].v));const mu=r.reduce((a,b)=>a+b,0)/r.length;const sd=Math.sqrt(r.reduce((a,b)=>a+(b-mu)**2,0)/(r.length-1));return sd*Math.sqrt(52)*100}
+const RRP=[['YTD','YTD',1,1,0],['1Y','1Y',2,1,1],['2Y','2Y',3,2,2],['3Y','3Y',4,3,3],['4Y','4Y',5,4,4],['5Y','5Y',6,5,5]];
+let rrp=store.get('rrp','3Y');if(!RRP.find(r=>r[0]===rrp))rrp='3Y';
+function drawFRR(){const [k,,i,ry,ny]=RRP.find(r=>r[0]===rrp);const pts=[],out=[];
+for(const f of F){const s=S[f[0]];const vf=vol(s,'f',ry),c=f[5][i];if(vf==null||c==null){out.push(L[f[0]]);continue}const r=ann(c,ny);const fi=pts.length;pts.push({x:vf,y:r,c:'var(--pos)',lab:L[f[0]],tip:`${L[f[0]]} (${f[4]}) · ${k} ${fmt(+r.toFixed(2))}%${ny>1?' a year':''} · volatility ${vf.toFixed(2)}% (${ry}y)`});
+const vb=vol(s,'b',ry),cb=f[6]?f[6][i]:null;if(vb!=null&&cb!=null){const rb=ann(cb,ny);pts.push({x:vb,y:rb,c:'var(--mut)',h:1,tip:`${L[f[0]]} benchmark · ${k} ${fmt(+rb.toFixed(2))}%${ny>1?' a year':''} · volatility ${vb.toFixed(2)}%`});pts[fi].to=pts.length-1}}
+scatter($('f-rr'),$('f-rr-tip'),pts,{xl:`Risk: annualised volatility, trailing ${ry} year${ry>1?'s':''}`,yl:ny>1?`${k} return, % a year`:`${k} return, %`});
+$('f-rr-note').textContent=(out.length?`Not shown for ${k}, too little history: ${out.join(', ')}. `:'')+'Each fund in its own currency (USD or EUR), so compare EUR and USD funds with care. Volatility from weekly NAVs on the Lombard Odier fund pages; returns are the figures in the table above.'}
+seg($('f-rr-per'),RRP.map(r=>[r[0],r[1]]),rrp,v=>{rrp=v;store.set('rrp',v);drawFRR()});
+new ResizeObserver(drawFRR).observe($('f-rr'));
 /* routing */
-function route(){const h=location.hash==='#funds'?'funds':'markets';$('v-markets').hidden=h!=='markets';$('v-funds').hidden=h!=='funds';$('t-markets').toggleAttribute('aria-current',false);$('t-funds').toggleAttribute('aria-current',false);$('t-'+h).setAttribute('aria-current','page');if(h==='funds')requestAnimationFrame(draw)}
+function route(){const h=location.hash==='#funds'?'funds':'markets';$('v-markets').hidden=h!=='markets';$('v-funds').hidden=h!=='funds';$('t-markets').toggleAttribute('aria-current',false);$('t-funds').toggleAttribute('aria-current',false);$('t-'+h).setAttribute('aria-current','page');if(h==='funds')requestAnimationFrame(()=>{draw();drawFRR()});else requestAnimationFrame(drawMkRR)}
 window.addEventListener('hashchange',route);route();
 }
 </script>
