@@ -114,7 +114,7 @@ select{font:600 16px Manrope,system-ui,sans-serif;min-height:44px;padding:0 10px
 </head>
 <body>
 <header class="top"><div class="wrap">
-<div class="brand">Fixed Income Monitor <small>as of 4 Dec 2026 close</small></div>
+<div class="brand">Fixed Income Monitor <small id="asof">ETF data as of 7 Dec 2026</small></div>
 <nav class="tabs" aria-label="Pages"><a href="#markets" id="t-markets">Markets</a><a href="#funds" id="t-funds">PrivilEdge Cockpit</a></nav>
 </div></header>
 
@@ -148,7 +148,7 @@ select{font:600 16px Manrope,system-ui,sans-serif;min-height:44px;padding:0 10px
 <li><b>US yields sit above 5% at the long end</b><span>The 10y hit 5.08% on Thursday 3 Dec before a weak payrolls print pulled it back to 5.01% on Friday, where it also closed on Monday 7 Dec. The 2s10s curve flattened to about 21 bp as markets price another Fed hike on 9 December and two more by June.</span></li>
 <li><b>Credit carry still beats duration</b><span>HY spreads of 355 bp and IG at 94 bp (4 Dec) sit near the tight end of history. US high yield is flat this year in dollars and Asia high yield is up, while US IG, with its longer duration, is down 2.3%.</span></li>
 <li><b>Stress is building at the bottom of the ladder</b><span>CCC spreads widened 34 bp in a month to 1,353 bp, and heavy AI-infrastructure issuance from hyperscalers is drawing scrutiny after the OpenAI revenue report.</span></li>
-<li><b>A strong dollar hits EM local debt</b><span>Fed hike bets have pushed the euro near a 20-month low around $1.08, and the dollar has risen for seven straight weeks. EM local-currency bonds are down 2.3% this year in dollars. For a euro investor the same dollar ETFs look far better: the dollar is up about 8% against the euro this year.</span></li>
+<li><b>A strong dollar hits EM local debt</b><span>Fed hike bets have pushed the euro near a 20-month low around $1.08, and the dollar has risen for seven straight weeks. EM local-currency bonds are down 2.2% this year in dollars. For a euro investor the same dollar ETFs look far better: the dollar is up about 8% against the euro this year.</span></li>
 </ul>
 </div>
 </div></section>
@@ -158,7 +158,7 @@ select{font:600 16px Manrope,system-ui,sans-serif;min-height:44px;padding:0 10px
 <p class="meta">Annualised 3-year return against risk, measured as each ETF's own published 3-year standard deviation. Each ETF is in its own currency, unhedged. This risk figure uses monthly returns, so it is not directly comparable with the fund volatility on the PrivilEdge Cockpit page. Up and to the left is better. Hover or tap a dot for details.</p>
 <div class="rr-key" id="mk-rr-key"></div>
 <div class="fig rr-fig" id="mk-rr-fig"><svg id="mk-rr" role="img" aria-label="Risk versus return scatter of iShares bond ETFs"></svg><div class="tip" id="mk-rr-tip"></div></div>
-<p class="meta">Risk: iShares "Standard Deviation (3y)" per share class, as of 30 Nov 2026 for US TIPS, US HY, EM local, Euro HY and Euro IG, and 30 Sep 2026 for the rest (the latest each product page shows); Asia HY uses the SGX-listed ETF. Return: the 3Y figure in the table below, annualised. Euro govies and Euro govies 0-1y are left out because their classes are under 3 years old. 1Y and 5Y risk need daily price history in USD, which the daily refresh can't reach yet.</p>
+<p class="meta">Risk: iShares "Standard Deviation (3y)" per share class, as of 30 Nov 2026 for US TIPS, US HY, EM local, Euro HY and Euro IG, and 30 Sep 2026 for the rest (the latest each product page shows); Asia HY uses the SGX-listed ETF. Return: the 3Y figure in the table below, annualised. ETFs with no iShares 3-year figure are left out (Euro govies and Euro govies 0-1y are under 3 years old; US IG, Euro HY, EM local and Asia IG show no month-end table on iShares). 1Y and 5Y risk need daily price history in USD, which the daily refresh can't reach yet.</p>
 </div></section>
 <section><div class="wrap">
 <h2>Top 5 news of the last 7 days</h2>
@@ -180,10 +180,10 @@ select{font:600 16px Manrope,system-ui,sans-serif;min-height:44px;padding:0 10px
 
 <section><div class="wrap">
 <h2>All tracked ETFs</h2>
-<p class="meta">Cumulative total return in each ETF's own currency, %. YTD updates every morning from the official iShares NAV: iShares' latest published YTD total return, carried to the latest NAV date with iShares' published 1-day NAV change. 1M to 5Y are iShares' official month-end figures where iShares publishes them, otherwise justETF prices; the last column gives the date and source for each row. "n/a": not available or share class too young. Hover a figure for its date.</p>
+<p class="meta">Cumulative total return in each ETF's own currency, %. YTD updates every morning from the official iShares NAV: iShares' latest published YTD total return, carried to the latest NAV date with iShares' published 1-day NAV change. 1M to 5Y are iShares' official month-end figures; where the iShares page shows none, they are left blank (n/a) rather than taken from another source. The last column gives the date and source for each row. "n/a": not available or share class too young. Hover a figure for its date.</p>
 <div class="scroll"><table id="mk-tab"></table></div>
 <ul class="notes">
-<li>Sources: iShares product pages (official NAV total return, daily YTD and month-end cumulative returns) and justETF (prices to 04/12/2026, income reinvested) where iShares does not publish month-end figures for the class or its page could not be read. Every row is in the ETF's own currency with no hedging. When a page cannot be read on a given morning, its previous figures stay with their date.</li>
+<li>Source: iShares product pages only (official NAV total return, daily YTD and month-end cumulative returns). Every row is in the ETF's own currency with no hedging. When a page cannot be read on a given morning, its previous figures stay with their date.</li>
 <li>Global sovereigns uses the unhedged USD accumulating class of the iShares Global Govt Bond UCITS ETF (IE00BYZ28V50), with official NAV returns to 30 Nov 2026 from iShares. Euro HY uses the ESG SRI accumulating ETF.</li>
 <li>iShares has no UCITS Asia high yield ETF. Asia HY therefore uses the Singapore-listed iShares USD Asia High Yield Bond ETF (ISIN SG2D83975482), with official NAV returns to 30 Nov 2026 from iShares Singapore.</li>
 <li>Yield, spread and macro levels come from the news sources linked above and are quoted, not computed here. This page is information, not investment advice.</li>
@@ -236,22 +236,22 @@ select{font:600 16px Manrope,system-ui,sans-serif;min-height:44px;padding:0 10px
 <script>
 {
 const P=['YTD','1M','3M','6M','1Y','3Y','5Y'];
-/* [market,ccy,name,isin,[YTD,1M,3M,6M,1Y,3Y,5Y],ytdDate,ytdSrc,perDate,perSrc] YTD daily from iShares NAV; 1M-5Y = iShares month-end where available, else justETF */
+/* [market,ccy,name,isin,[YTD,1M,3M,6M,1Y,3Y,5Y],ytdDate,ytdSrc,perDate,perSrc] YTD daily from iShares NAV; 1M-5Y = iShares month-end only (Mario 8 Dec: iShares data only); null when iShares shows none */
 const ETF=[
 ["Global sovereigns", "USD", "iShares Global Govt Bond USD (Acc)", "IE00BYZ28V50", [-3.41, -0.46, -1.42, -2.61, -3.4, 3.55, -15.79], "7 Dec", "iShares NAV", "30 Nov", "iShares NAV"],
-["Euro govies", "EUR", "iShares Core EUR Government Bond EUR (Acc)", "IE0008U15456", [-0.53, 0.8, 0.2, -1.76, -1.37, null, null], "7 Dec", "iShares NAV", "4 Dec", "justETF price"],
-["Euro govies 0-1y", "EUR", "iShares EUR Govt Bond 0-1yr EUR (Acc)", "IE000WV38GP5", [1.92, 0.2, 0.59, 1.18, 1.99, null, null], "4 Dec", "iShares NAV", "4 Dec", "justETF price"],
+["Euro govies", "EUR", "iShares Core EUR Government Bond EUR (Acc)", "IE0008U15456", [-0.53, null, null, null, null, null, null], "7 Dec", "iShares NAV", "-", "not published by iShares"],
+["Euro govies 0-1y", "EUR", "iShares EUR Govt Bond 0-1yr EUR (Acc)", "IE000WV38GP5", [1.92, null, null, null, null, null, null], "4 Dec", "iShares NAV", "-", "not published by iShares"],
 ["US Treasury 7-10y", "USD", "iShares USD Treasury Bond 7-10yr (Acc)", "IE00B3VWN518", [-1.68, 0.24, -0.1, -1.09, -2.02, 10.43, -6.74], "7 Dec", "iShares NAV", "30 Nov", "iShares NAV"],
 ["US Treasury 20+y", "USD", "iShares USD Treasury Bond 20+yr USD (Acc)", "IE00BFM6TC58", [-3.4, 0.03, 0.05, -2.57, -5.16, 1.83, -35.05], "7 Dec", "iShares NAV", "30 Nov", "iShares NAV"],
 ["Euro inflation-linked", "EUR", "iShares EUR Inflation Linked Govt Bond (Acc)", "IE00B0M62X26", [1.3, 0.62, -1.5, -2.7, -0.23, 4.16, -2.93], "7 Dec", "iShares NAV", "30 Nov", "iShares NAV"],
 ["US TIPS", "USD", "iShares USD TIPS USD (Acc)", "IE00B1FZSC47", [-1.04, -0.89, -0.98, -2.12, -0.97, 11.08, -1.71], "7 Dec", "iShares NAV", "30 Nov", "iShares NAV"],
 ["Euro IG corporates", "EUR", "iShares Core EUR Corporate Bond (Acc)", "IE00BF11F565", [0.41, 0.58, -0.01, -0.77, -0.07, 10.87, 0.33], "7 Dec", "iShares NAV", "30 Nov", "iShares NAV"],
-["US IG corporates", "USD", "iShares USD Corporate Bond (Acc)", "IE00BYXYYJ35", [-2.3, -0.48, -0.81, -2.69, -2.22, 10.99, -5.38], "4 Dec", "iShares NAV", "4 Dec", "justETF price"],
-["Euro high yield", "EUR", "iShares EUR High Yield Corp Bond ESG SRI EUR (Acc)", "IE00BJK55C48", [-1.13, 0.7, -1.87, -1.7, -0.69, 14.94, 11.39], "7 Dec", "iShares NAV", "4 Dec", "justETF price"],
+["US IG corporates", "USD", "iShares USD Corporate Bond (Acc)", "IE00BYXYYJ35", [-2.3, null, null, null, null, null, null], "4 Dec", "iShares NAV", "-", "not readable on iShares"],
+["Euro high yield", "EUR", "iShares EUR High Yield Corp Bond ESG SRI EUR (Acc)", "IE00BJK55C48", [-1.13, null, null, null, null, null, null], "7 Dec", "iShares NAV", "-", "not readable on iShares"],
 ["US high yield", "USD", "iShares USD High Yield Corporate Bond USD (Acc)", "IE00BYXYYL56", [-0.59, -0.36, -2.46, -1.65, 0.33, 20.25, 19.47], "7 Dec", "iShares NAV", "30 Nov", "iShares NAV"],
-["EM hard currency", "USD", "iShares J.P. Morgan USD EM Bond (Acc)", "IE00BYXYYK40", [-1.7, -1.4, -3.05, -3.34, -1.24, 23.5, 7.8], "4 Dec", "justETF price", "4 Dec", "justETF price"],
-["EM local currency", "USD", "iShares J.P. Morgan EM Local Govt Bond USD (Acc)", "IE00BFZPF546", [-2.33, -2.31, -5.18, -3.17, -1.61, 15.82, 12.96], "3 Dec", "iShares NAV", "4 Dec", "justETF price"],
-["Asia IG", "USD", "iShares USD Asia Investment Grade Corp Bond USD (Acc)", "IE0007G78AC4", [-0.55, -0.37, -0.55, -1.46, 0.0, 15.14, 7.57], "4 Dec", "justETF price", "4 Dec", "justETF price"],
+["EM hard currency", "USD", "iShares J.P. Morgan USD EM Bond (Acc)", "IE00BYXYYK40", [-2.05, -0.67, -2.82, -2.94, -0.77, 24.54, 9.36], "7 Dec", "iShares NAV", "30 Nov", "iShares NAV"],
+["EM local currency", "USD", "iShares J.P. Morgan EM Local Govt Bond USD (Acc)", "IE00BFZPF546", [-2.23, null, null, null, null, null, null], "7 Dec", "iShares NAV", "-", "not readable on iShares"],
+["Asia IG", "USD", "iShares USD Asia Investment Grade Corp Bond USD (Acc)", "IE0007G78AC4", [-0.49, null, null, null, null, null, null], "4 Dec", "iShares NAV", "-", "not readable on iShares"],
 ["Asia HY", "USD", "iShares USD Asia High Yield Bond ETF (SGX: O9P)", "SG2D83975482", [1.53, -0.76, -2.52, -0.81, 2.42, 29.89, 6.99], "30 Nov", "iShares NAV", "30 Nov", "iShares NAV"]
 ];
 const FP=['MTD','YTD','1Y','2Y','3Y','4Y','5Y'];
@@ -277,9 +277,9 @@ function bars(el,rows){const vals=rows.map(r=>r.v).filter(v=>v!=null);const lo=M
 el.innerHTML=rows.map(r=>{if(r.v==null)return `<div class="br"><div class="nm" title="${esc(r.t||r.n)}">${esc(r.n)}</div><div class="tr" style="--z:${z}%"></div><div class="v na">n/a</div></div>`;const w=Math.abs(r.v)/sp*100;const l=r.v>=0?z:z-w;return `<div class="br"><div class="nm" title="${esc(r.t||r.n)}">${esc(r.n)}</div><div class="tr" style="--z:${z}%"><div class="b" style="left:${l}%;width:${Math.max(w,.4)}%;background:var(--${r.v>=0?'pos':'neg'})"></div></div><div class="v ${cls(r.v)}">${fmt(r.v)}%</div></div>`}).join('')}
 /* markets */
 let mp=store.get('mp','YTD');if(!P.includes(mp))mp='YTD';
-function drawMk(){const i=P.indexOf(mp);const rows=ETF.map(e=>({n:e[0]+' · '+e[1],t:e[2],v:e[4][i]})).sort((a,b)=>(b.v??-1e9)-(a.v??-1e9));bars($('mk-bars'),rows);$('bars-title').textContent=`Returns by market, ${mp}, iShares ETFs`;$('bars-asof').textContent=mp==='YTD'?'Official iShares NAV total return, to 7 Dec 2026 for most ETFs; the table below gives the date for each.':'iShares official NAV to 30 Nov 2026 where published, otherwise justETF prices to 4 Dec 2026; the table below gives the date for each ETF.'}
+function drawMk(){const i=P.indexOf(mp);const rows=ETF.map(e=>({n:e[0]+' · '+e[1],t:e[2],v:e[4][i]})).sort((a,b)=>(b.v??-1e9)-(a.v??-1e9));bars($('mk-bars'),rows);$('bars-title').textContent=`Returns by market, ${mp}, iShares ETFs`;$('bars-asof').textContent=mp==='YTD'?'Official iShares NAV total return, to 7 Dec 2026 for most ETFs; the table below gives the date for each.':'Official iShares NAV, month-end 30 Nov 2026. ETFs whose iShares page shows no month-end figures are left blank.'}
 seg($('mk-per'),P.map(p=>[p,p]),mp,v=>{mp=v;store.set('mp',v);drawMk()});drawMk();
-$('mk-tab').innerHTML=`<thead><tr><th>Market</th><th class="l">Ccy</th><th class="l">ETF and ISIN</th>${P.map(p=>`<th>${p}</th>`).join('')}<th class="l">Data to</th></tr></thead><tbody>`+ETF.map(e=>`<tr><td>${esc(e[0])}</td><td class="l">${esc(e[1])}</td><td class="l nmc">${esc(e[2])}<small>${esc(e[3])}</small></td>${e[4].map((v,i)=>`<td class="${cls(v)}" title="${esc(i===0?e[6]+' to '+e[5]:e[8]+' to '+e[7])}">${fmt(v)}</td>`).join('')}<td class="l"><small class="meta">YTD ${esc(e[5])} (${esc(e[6].split(' ')[0])})<br>1M-5Y ${esc(e[7])} (${esc(e[8].split(' ')[0])})</small></td></tr>`).join('')+'</tbody>';
+$('mk-tab').innerHTML=`<thead><tr><th>Market</th><th class="l">Ccy</th><th class="l">ETF and ISIN</th>${P.map(p=>`<th>${p}</th>`).join('')}<th class="l">Data to</th></tr></thead><tbody>`+ETF.map(e=>`<tr><td>${esc(e[0])}</td><td class="l">${esc(e[1])}</td><td class="l nmc">${esc(e[2])}<small>${esc(e[3])}</small></td>${e[4].map((v,i)=>`<td class="${cls(v)}" title="${esc(i===0?e[6]+' to '+e[5]:e[8]+' to '+e[7])}">${fmt(v)}</td>`).join('')}<td class="l"><small class="meta">YTD ${esc(e[5])} (${esc(e[6].split(' ')[0])})<br>1M-5Y ${e[7]==='-'?esc(e[8]):esc(e[7])+' ('+esc(e[8].split(' ')[0])+')'}</small></td></tr>`).join('')+'</tbody>';
 /* funds */
 let fm=store.get('fm','fund');let fp=store.get('fp','YTD');if(!FP.includes(fp))fp='YTD';
 const SL=f=>f[5][1]==null&&launchY(f[0])===2026&&fm==='fund'&&FP[1]==='YTD';
@@ -367,7 +367,8 @@ $('f-rr-note').textContent=(out.length?`Not shown for ${k}, too little history: 
 seg($('f-rr-per'),RRP.map(r=>[r[0],r[1]]),rrp,v=>{rrp=v;store.set('rrp',v);drawFRR()});
 new ResizeObserver(drawFRR).observe($('f-rr'));
 /* routing */
-function route(){const h=location.hash==='#funds'?'funds':'markets';$('v-markets').hidden=h!=='markets';$('v-funds').hidden=h!=='funds';$('t-markets').toggleAttribute('aria-current',false);$('t-funds').toggleAttribute('aria-current',false);$('t-'+h).setAttribute('aria-current','page');if(h==='funds')requestAnimationFrame(()=>{draw();drawFRR()});else requestAnimationFrame(drawMkRR)}
+const MK_ASOF='ETF data as of 7 Dec 2026',FUND_ASOF='Fund NAVs as of 3 Dec 2026';
+function route(){const h=location.hash==='#funds'?'funds':'markets';$('v-markets').hidden=h!=='markets';$('v-funds').hidden=h!=='funds';$('t-markets').toggleAttribute('aria-current',false);$('t-funds').toggleAttribute('aria-current',false);$('t-'+h).setAttribute('aria-current','page');$('asof').textContent=h==='funds'?FUND_ASOF:MK_ASOF;if(h==='funds')requestAnimationFrame(()=>{draw();drawFRR()});else requestAnimationFrame(drawMkRR)}
 window.addEventListener('hashchange',route);route();
 }
 </script>
