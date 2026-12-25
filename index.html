@@ -355,7 +355,7 @@ const mkPts=ETF.map((e,i)=>({e,i})).filter(o=>SD3[o.i]!=null&&o.e[4][5]!=null).m
 const drawMkRR=()=>scatter($('mk-rr'),$('mk-rr-tip'),mkPts,{xl:'Risk: 3-year standard deviation',yl:'3-year return, % a year'});
 new ResizeObserver(drawMkRR).observe($('mk-rr'));
 /* funds scatter: volatility of weekly NAV returns */
-function weekly(s,key){const t0=Date.parse(s.t0+'T00:00:00Z');const v0=s[key];if(!v0)return null;const ix=s.d.map((d,i)=>i).filter(i=>v0[i]!=null);if(!ix.length)return null;const t=ix.map(i=>t0+s.d[i]*day),v=ix.map(i=>v0[i]);const out=[];let j=t.length-1;const end=t[j];for(let k=0;;k++){const tg=end-k*7*day;while(j>=0&&t[j]>tg)j--;if(j<0||tg-t[j]>4*day)break;out.unshift({t:tg,v:v[j]})}return out}
+function weekly(s,key){const t0=Date.parse(s.t0+'T00:00:00Z');const v0=s[key];if(!v0)return null;const ix=s.d.map((d,i)=>i).filter(i=>v0[i]!=null);if(!ix.length)return null;const t=ix.map(i=>t0+s.d[i]*day),v=ix.map(i=>v0[i]);const out=[];let j=t.length-1;const end=t[j];for(let k=0;;k++){const tg=end-k*7*day;while(j>=0&&t[j]>tg)j--;if(j<0||tg-t[j]>6.5*day)break;out.unshift({t:tg,v:v[j]})}return out}
 function vol(s,key,yrs){const w=weekly(s,key);if(!w)return null;const from=w[w.length-1].t-yrs*365.25*day;const ww=w.filter(p=>p.t>=from-3*day);if(ww.length<Math.floor(52*yrs*0.95))return null;const r=[];for(let i=1;i<ww.length;i++)r.push(Math.log(ww[i].v/ww[i-1].v));const mu=r.reduce((a,b)=>a+b,0)/r.length;const sd=Math.sqrt(r.reduce((a,b)=>a+(b-mu)**2,0)/(r.length-1));return sd*Math.sqrt(52)*100}
 const RRP=[['YTD','YTD',1,1,0],['1Y','1Y',2,1,1],['2Y','2Y',3,2,2],['3Y','3Y',4,3,3],['4Y','4Y',5,4,4],['5Y','5Y',6,5,5]];
 let rrp=store.get('rrp','3Y');if(!RRP.find(r=>r[0]===rrp))rrp='3Y';
