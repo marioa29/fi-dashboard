@@ -370,6 +370,7 @@ new ResizeObserver(drawFRR).observe($('f-rr'));
 const MK_ASOF='ETF data as of 23 Dec 2026',FUND_ASOF='Fund NAVs as of 22 Dec 2026';
 function route(){const h=location.hash==='#funds'?'funds':'markets';$('v-markets').hidden=h!=='markets';$('v-funds').hidden=h!=='funds';$('t-markets').toggleAttribute('aria-current',false);$('t-funds').toggleAttribute('aria-current',false);$('t-'+h).setAttribute('aria-current','page');$('asof').textContent=h==='funds'?FUND_ASOF:MK_ASOF;if(h==='funds')requestAnimationFrame(()=>{draw();drawFRR()});else requestAnimationFrame(drawMkRR)}
 window.addEventListener('hashchange',route);route();
+window.__FIM={ETF,F,P};
 }
 </script>
 </body>
